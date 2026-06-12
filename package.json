@@ -1,0 +1,37 @@
+{
+  "name": "bot-id",
+  "version": "0.1.0",
+  "description": "Lightweight toolkit for edge middleware that detects bots and AI crawlers, flags vulnerability scanners and malicious request patterns, and provides helpers for tracking and emitting request events — built for fast, dependency-free use in edge runtimes.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean --sourcemap",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  },
+  "keywords": [
+    "ai",
+    "bot-detection",
+    "analytics",
+    "middleware",
+    "edge"
+  ],
+  "license": "MIT"
+}
