@@ -1,6 +1,13 @@
 {
-  "name": "bot-id",
+  "name": "@munerate/bot-id",
   "version": "0.1.0",
+  "author": {
+    "name": "Logesh Rajappa",
+    "email": "logesh.r24@gmail.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Lightweight toolkit for edge middleware that detects bots and AI crawlers, flags vulnerability scanners and malicious request patterns, and provides helpers for tracking and emitting request events — built for fast, dependency-free use in edge runtimes.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

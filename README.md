@@ -52,10 +52,12 @@ const cf = extractCfEdgeSnapshot(request); // ASN, TLS, colo, botManagement...
 ### Telemetry events
 
 ```ts
-import { buildPayload, sendDetectEvent } from 'bot-id';
+import { detectBot, buildPayload, sendDetectEvent } from 'bot-id';
 
 const config = { siteId: 'yourdomain.com', apiEndpoint: 'https://your-api.example.com' };
-const payload = buildPayload(request, config, url.pathname, /* isBlocked */ false);
+// Pass the detected bot so its name/provider/category are included in the payload.
+const bot = detectBot(request.headers.get('user-agent') || '');
+const payload = buildPayload(request, config, url.pathname, /* isBlocked */ false, bot);
 await sendDetectEvent(config, payload, config.siteTag);
 ```
 

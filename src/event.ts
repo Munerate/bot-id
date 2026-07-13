@@ -1,19 +1,24 @@
-import type { BotIdConfig } from './types';
+import type { BotIdConfig, BotSignature } from './types';
 import { extractCfEdgeSnapshot } from './cf-snapshot';
 
 export function buildPayload(
   request: Request,
   config: BotIdConfig,
   pathname: string,
-  isBlocked: boolean
+  isBlocked: boolean,
+  bot?: BotSignature | null
 ): Record<string, unknown> {
   const withReferrals = config.detectReferrals !== false;
   const url = new URL(request.url);
   const cf = extractCfEdgeSnapshot(request);
+  const ua = request.headers.get('user-agent') ?? '';
 
   const payload: Record<string, unknown> = {
     site_id: config.siteId,
-    ua: request.headers.get('user-agent') ?? '',
+    ua,
+    category: bot?.category ?? null,
+    bot_name: bot?.name ?? null,
+    provider: bot?.provider ?? null,
     accept: request.headers.get('accept') ?? '',
     url: pathname,
     country:
